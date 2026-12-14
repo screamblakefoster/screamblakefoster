@@ -2,7 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blake Foster — Shows</title><link rel="icon" href="favicon.png" type="image/png">
+<title>Blake Foster — Shows</title>
+  <meta name="description" content="Blake Foster: singer/songwriter from New Jersey. New music, shows, videos and merch.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Blake Foster">
+  <meta property="og:title" content="Blake Foster — Shows">
+  <meta property="og:description" content="Blake Foster: singer/songwriter from New Jersey. New music, shows, videos and merch.">
+  <meta property="og:url" content="https://www.screamblakefoster.com/shows.html">
+  <meta property="og:image" content="https://www.screamblakefoster.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.screamblakefoster.com/og-image.png">
+<link rel="icon" href="favicon.png" type="image/png">
 <style>
 :root{--bg:#000;--fg:#fff;--muted:#777;--line:#2b2b2b}*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--fg)}body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400}a{color:inherit;text-decoration:none}
 header{width:100%;display:flex;flex-direction:column;align-items:center;padding:55px 30px 70px}.logo-switch{position:relative;width:190px;padding:0;margin:0 0 27.5px;border:0;background:transparent;cursor:pointer;display:block}.logo-switch .logo{width:100%;height:auto;display:block;margin:0}.logo-white{position:relative;z-index:1}.logo-colored{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .18s ease;pointer-events:none}.logo-switch:hover .logo-colored,.logo-switch.is-colored .logo-colored{opacity:1}
@@ -16,6 +28,9 @@ footer{padding:30px;color:#666;font-size:11px}
 <body>
 <header><a class="logo-switch" href="roll.html" aria-label="Blake Foster" aria-pressed="false"><img class="logo logo-white" src="transparent-white-mask.png" alt="Blake Foster"><img class="logo logo-colored" src="colored-mask-logo.png" alt="" aria-hidden="true"></a><nav aria-label="Main navigation"><a href="index.html">Music</a><a class="active" href="shows.html" aria-current="page">Shows</a><a href="about.html">About</a><a href="videos.html">Videos</a><a href="https://shop.screamblakefoster.com">Shop</a></nav></header>
 <main><section class="shows"><div class="show-tabs" aria-label="Show history navigation"><a class="show-tab active" href="shows.html">Upcoming</a><span class="show-tab-divider">|</span><a class="show-tab" href="past-shows.html">Past</a></div><p class="show-location" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0;margin:0">No upcoming shows. Check back soon.</p></section></main>
-<footer>© 2026 Blake Foster</footer>
+<div id="signup"></div>
+  <script src="signup.js" defer></script>
+
+  <footer>© 2026 Blake Foster</footer>
 <script>const logoSwitch=document.querySelector('.logo-switch');if(logoSwitch&&window.matchMedia('(hover:none),(pointer:coarse)').matches){logoSwitch.addEventListener('click',(e)=>{if(!logoSwitch.classList.contains('is-colored')){e.preventDefault();logoSwitch.classList.add('is-colored');logoSwitch.setAttribute('aria-pressed','true')}})}</script>
 </body></html>

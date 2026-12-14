@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Blake Foster — Music</title>
+  <meta name="description" content="Blake Foster: singer/songwriter from New Jersey. New music, shows, videos and merch.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Blake Foster">
+  <meta property="og:title" content="Blake Foster — Music">
+  <meta property="og:description" content="Blake Foster: singer/songwriter from New Jersey. New music, shows, videos and merch.">
+  <meta property="og:url" content="https://www.screamblakefoster.com/">
+  <meta property="og:image" content="https://www.screamblakefoster.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.screamblakefoster.com/og-image.png">
+
 
   <link rel="icon" href="favicon.png" type="image/png">
 
@@ -497,7 +509,36 @@
 
     }
 
-  </style>
+      /* =========================
+       MERCH BANNER
+       ========================= */
+
+    .merch-banner {
+      display: block;
+      width: fit-content;
+      margin: 0 auto 34px;
+      padding: 10px 20px;
+      border: 1px solid #555555;
+      border-radius: 999px;
+      color: #ffffff;
+      font-size: 14px;
+      text-align: center;
+      transition: border-color .2s ease, opacity .2s ease;
+    }
+
+    .merch-banner:hover {
+      border-color: #ffffff;
+    }
+
+    @media (max-width: 600px) {
+      .merch-banner {
+        font-size: 13px;
+        margin: 0 20px 26px;
+        width: auto;
+      }
+    }
+
+</style>
 </head>
 
 <body>
@@ -607,6 +648,15 @@
       </a>
 
     </div>
+
+  <a class="merch-banner" href="https://shop.screamblakefoster.com">
+    <span class="merch-text">The first official Blake Foster tee drops tonight at 6pm EST</span> &rarr;
+  </a>
+  <script>
+    if (Date.now() >= Date.UTC(2026, 11, 14, 23, 0)) {
+      document.querySelector(".merch-text").textContent = "The first official Blake Foster tee is out now";
+    }
+  </script>
 
   <main>
 
@@ -1436,6 +1486,9 @@
     </section>
 
   </main>
+
+  <div id="signup"></div>
+  <script src="signup.js" defer></script>
 
   <footer>
 
