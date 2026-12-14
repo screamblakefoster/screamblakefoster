@@ -71,7 +71,7 @@
       script.remove();
       if (res && res.result === "success") {
         form.reset();
-        show("You're in. Check your inbox to confirm.", true);
+        show("You're in.", true);
       } else {
         var text = (res && res.msg ? String(res.msg) : "").replace(/<[^>]*>/g, "");
         if (/already subscribed/i.test(text)) {
