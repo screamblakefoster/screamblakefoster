@@ -95,10 +95,12 @@ header {
   pointer-events: none;
 }
 
-.logo-switch:hover .logo-colored,
 .logo-switch.is-colored .logo-colored {
   opacity: 1;
 }
+@media (hover: hover) { .logo-switch:hover .logo-colored {
+  opacity: 1;
+} }
 
 
 /* =========================
@@ -120,9 +122,9 @@ nav a {
   transition: opacity .2s ease;
 }
 
-nav a:hover {
+@media (hover: hover) { nav a:hover {
   opacity: .55;
-}
+} }
 
 nav a.active {
   opacity: 1;
@@ -168,9 +170,9 @@ main {
   transition: opacity .2s ease;
 }
 
-.show-tab:hover {
+@media (hover: hover) { .show-tab:hover {
   opacity: .55;
-}
+} }
 
 .show-tab.active {
   color: #ffffff;
@@ -854,19 +856,7 @@ if (
   window.matchMedia("(hover: none), (pointer: coarse)").matches
 ) {
 
-  logoSwitch.addEventListener("click", (e) => {
-
-    if (!logoSwitch.classList.contains("is-colored")) {
-
-      e.preventDefault();
-
-      logoSwitch.classList.add("is-colored");
-
-      logoSwitch.setAttribute("aria-pressed", "true");
-
-    }
-
-  });
+  logoSwitch.addEventListener('click',(e)=>{e.preventDefault();logoSwitch.classList.add('is-colored');logoSwitch.setAttribute('aria-pressed','true');setTimeout(()=>{window.location.href=logoSwitch.href},180)});
 
 }
 

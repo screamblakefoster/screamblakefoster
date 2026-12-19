@@ -93,10 +93,12 @@
       pointer-events: none;
     }
 
-    .logo-switch:hover .logo-colored,
     .logo-switch.is-colored .logo-colored {
       opacity: 1;
     }
+@media (hover: hover) { .logo-switch:hover .logo-colored {
+      opacity: 1;
+    } }
 
     nav {
       display: flex;
@@ -113,9 +115,9 @@
       transition: opacity 0.2s ease;
     }
 
-    nav a:hover {
+    @media (hover: hover) { nav a:hover {
       opacity: 0.55;
-    }
+    } }
 
     nav a.active {
       opacity: 1;
@@ -168,9 +170,9 @@
       transition: transform 0.45s ease;
     }
 
-    .video:hover .thumbnail img {
+    @media (hover: hover) { .video:hover .thumbnail img {
       transform: scale(1.025);
-    }
+    } }
 
     /* =========================
        PLAY BUTTON
@@ -214,10 +216,10 @@
       margin-left: 4px;
     }
 
-    .video:hover .play-button {
+    @media (hover: hover) { .video:hover .play-button {
       background: rgba(0, 0, 0, 0.7);
       transform: translate(-50%, -50%) scale(1.08);
-    }
+    } }
 
     /* =========================
        VIDEO TITLES
@@ -952,13 +954,7 @@
     const logoSwitch = document.querySelector(".logo-switch");
 
     if (logoSwitch && window.matchMedia("(hover: none), (pointer: coarse)").matches) {
-      logoSwitch.addEventListener("click", (e) => {
-        if (!logoSwitch.classList.contains("is-colored")) {
-          e.preventDefault();
-          logoSwitch.classList.add("is-colored");
-          logoSwitch.setAttribute("aria-pressed", "true");
-        }
-      });
+      logoSwitch.addEventListener('click',(e)=>{e.preventDefault();logoSwitch.classList.add('is-colored');logoSwitch.setAttribute('aria-pressed','true');setTimeout(()=>{window.location.href=logoSwitch.href},180)});
     }
   </script>
 

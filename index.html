@@ -93,10 +93,12 @@
       pointer-events: none;
     }
 
-    .logo-switch:hover .logo-colored,
     .logo-switch.is-colored .logo-colored {
       opacity: 1;
     }
+@media (hover: hover) { .logo-switch:hover .logo-colored {
+      opacity: 1;
+    } }
 
     nav {
       display: flex;
@@ -113,9 +115,9 @@
       transition: opacity 0.2s ease;
     }
 
-    nav a:hover {
+    @media (hover: hover) { nav a:hover {
       opacity: 0.55;
-    }
+    } }
 
     nav a.active {
       opacity: 1;
@@ -265,9 +267,9 @@
       transition: opacity 0.2s ease;
     }
 
-    .stream-link:hover {
+    @media (hover: hover) { .stream-link:hover {
       opacity: 0.6;
-    }
+    } }
 
     /* =========================
        SONG INFORMATION
@@ -341,31 +343,31 @@
       fill: currentColor;
     }
 
-    .social-link:hover {
+    @media (hover: hover) { .social-link:hover {
       transform: translateY(-2px);
-    }
+    } }
 
-    .social-instagram:hover {
+    @media (hover: hover) { .social-instagram:hover {
       background: linear-gradient(135deg, #833ab4, #e1306c, #f77737, #fcaf45);
       border-color: transparent;
-    }
+    } }
 
-    .social-tiktok:hover {
+    @media (hover: hover) { .social-tiktok:hover {
       background: #111111;
       border-color: #ff0050;
       color: #25f4ee;
       box-shadow: 2px 0 0 #ff0050;
-    }
+    } }
 
-    .social-youtube:hover {
+    @media (hover: hover) { .social-youtube:hover {
       background: #ff0000;
       border-color: #ff0000;
-    }
+    } }
 
-    .social-discord:hover {
+    @media (hover: hover) { .social-discord:hover {
       background: #5865f2;
       border-color: #5865f2;
-    }
+    } }
 
     .archive-link {
       display: inline-block;
@@ -376,9 +378,9 @@
       transition: color 0.2s ease;
     }
 
-    .archive-link:hover {
+    @media (hover: hover) { .archive-link:hover {
       color: #999999;
-    }
+    } }
 
     /* =========================
        TABLET
@@ -526,9 +528,9 @@
       transition: border-color .2s ease, opacity .2s ease;
     }
 
-    .merch-banner:hover {
+    @media (hover: hover) { .merch-banner:hover {
       border-color: #ffffff;
-    }
+    } }
 
     @media (max-width: 600px) {
       .merch-banner {
@@ -1512,13 +1514,7 @@
     const logoSwitch = document.querySelector(".logo-switch");
 
     if (logoSwitch && window.matchMedia("(hover: none), (pointer: coarse)").matches) {
-      logoSwitch.addEventListener("click", (e) => {
-        if (!logoSwitch.classList.contains("is-colored")) {
-          e.preventDefault();
-          logoSwitch.classList.add("is-colored");
-          logoSwitch.setAttribute("aria-pressed", "true");
-        }
-      });
+      logoSwitch.addEventListener('click',(e)=>{e.preventDefault();logoSwitch.classList.add('is-colored');logoSwitch.setAttribute('aria-pressed','true');setTimeout(()=>{window.location.href=logoSwitch.href},180)});
     }
   </script>
 

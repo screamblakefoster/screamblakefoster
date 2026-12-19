@@ -84,10 +84,12 @@
       pointer-events: none;
     }
 
-    .logo-switch:hover .logo-colored,
     .logo-switch.is-colored .logo-colored {
       opacity: 1;
     }
+@media (hover: hover) { .logo-switch:hover .logo-colored {
+      opacity: 1;
+    } }
 
     nav {
       display: flex;
@@ -104,9 +106,9 @@
       transition: opacity 0.2s ease;
     }
 
-    nav a:hover {
+    @media (hover: hover) { nav a:hover {
       opacity: 0.55;
-    }
+    } }
 
     nav a.active {
       opacity: 1;
@@ -373,13 +375,7 @@
     const logoSwitch = document.querySelector(".logo-switch");
 
     if (logoSwitch && window.matchMedia("(hover: none), (pointer: coarse)").matches) {
-      logoSwitch.addEventListener("click", (e) => {
-        if (!logoSwitch.classList.contains("is-colored")) {
-          e.preventDefault();
-          logoSwitch.classList.add("is-colored");
-          logoSwitch.setAttribute("aria-pressed", "true");
-        }
-      });
+      logoSwitch.addEventListener('click',(e)=>{e.preventDefault();logoSwitch.classList.add('is-colored');logoSwitch.setAttribute('aria-pressed','true');setTimeout(()=>{window.location.href=logoSwitch.href},180)});
     }
   </script>
 
